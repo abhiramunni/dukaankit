@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DukaanKit — Your Shop's Daily Khata, Sorted</title>
+<meta name="description" content="Daily sales, expenses, udhaar customers, stock alerts and day closing for a small shop — on your device, no account.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6efe3;color:#2b1d12}
+:root{--paper:#fffaf0;--ink:#2b1d12;--mut:#7a6753;--bronze:#a86f2c;--gold:#c9973f;--terra:#b5532e;--line:#e5d5ba;--red:#b3402e;--ok:#5d7a3a}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.05;margin:0}button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 70px}
+#intro{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#241407,#4a2a10 60%,#7a4416);color:#fff6e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}.logo{width:84px;height:84px;border:2px solid #e9c47c;border-radius:14px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:42px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}}
+#intro h1{font-size:clamp(38px,8vw,64px)}#intro p{opacity:.85;margin:0}.bar{width:min(320px,70vw);height:5px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e9c47c;animation:fill 2.6s linear forwards}@keyframes fill{to{width:100%}}
+header{position:sticky;top:0;z-index:30;background:#fffaf0ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:10px;background:#2b1d12;color:#e9c47c;display:grid;place-items:center;font-family:Fraunces,serif;font-size:20px}
+.hbar b{font-family:Fraunces,serif;font-size:22px}.hbar span{color:var(--mut);font-size:13px;margin-left:auto}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;padding:34px 0 8px;align-items:center}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:800;font-size:12px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:10px 0}.hero p{color:var(--mut);font-size:17px;line-height:1.55}
+.photo{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px #6b431f33;aspect-ratio:4/4.4}.photo img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateY(-8px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;position:sticky;top:63px;z-index:20;background:#f6efe3;padding:8px 0}
+.tabs a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:9px 15px;border-radius:99px;font-weight:700;font-size:14px}
+.tabs a:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}.stat b{display:block;font-family:Fraunces,serif;font-size:30px;margin-top:4px}.stat em{font-style:normal;color:var(--mut);font-size:13px}
+.book{background:linear-gradient(90deg,transparent 44px,#e8a49a 44px,#e8a49a 46px,transparent 46px),repeating-linear-gradient(#fffaf0,#fffaf0 35px,#eadfc8 36px);border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 62px;box-shadow:0 16px 36px #6b431f1f;margin:18px 0}
+section{margin:34px 0}section>h2{font-size:34px;margin-bottom:6px}.sub{color:var(--mut);margin:0 0 16px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{background:var(--ink);color:#fff6e6;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:16px}
+.btn.gold{background:linear-gradient(135deg,var(--bronze),var(--gold))}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:8px 12px;margin:0;font-size:13px}
+.seg{display:flex;background:#efe3cb;border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:800;cursor:pointer;color:var(--mut)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0001}
+.entry{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.entry .amt{margin-left:auto;font-weight:800;font-family:Fraunces,serif;font-size:19px}.sale{color:var(--ok)}.exp{color:var(--red)}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#efe3cb}.pill.low{background:#f6d9d2;color:var(--red)}.pill.ok{background:#e3ecd4;color:var(--ok)}
+.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:17px}
+.cust,.stockitem{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cust h3,.stockitem h3{font-size:20px}.bal{font-family:Fraunces,serif;font-size:30px;margin:6px 0}
+.qty{display:flex;align-items:center;gap:10px;margin:10px 0}.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}.qty b{font-size:20px;min-width:56px;text-align:center}
+.verdict{padding:14px;border-radius:12px;background:#f3e8cf;margin-top:14px;line-height:1.5}.verdict.bad{background:#f6d9d2}.verdict.good{background:#e3ecd4}
+canvas{width:100%;height:220px}
+.guide{border-top:1px solid var(--line);padding:14px 0}.guide summary{cursor:pointer;font-weight:800;font-family:Fraunces,serif;font-size:18px}.guide p{color:var(--mut);line-height:1.6}
+#coach{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:#2b1d12;color:#fff6e6;border-radius:18px;padding:18px 20px;width:min(430px,92vw);box-shadow:0 24px 50px #0005;display:none}
+#coach.show{display:block}#coach p{color:#e8d9bd;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2b1d12;color:#fff6e6;padding:12px 20px;border-radius:99px;z-index:55;transition:.35s;font-weight:700}.toast.show{transform:translate(-50%,0)}
+footer{color:var(--mut);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.photo{aspect-ratio:16/10}.book{padding-left:52px}.hbar span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="logo">D</div><h1>DukaanKit</h1><p>Your shop's daily khata, sorted.</p><div class="bar"><i></i></div><small>Tap to skip</small></div>
+<header><div class="hbar"><div class="mark">D</div><b>DukaanKit</b><span id="todayLabel"></span></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">For the small shop, every day</div><h1>Close the shutter knowing exactly where the money went.</h1><p>Write today's sales and expenses like a paper khata — DukaanKit adds it up, remembers who took udhaar, warns you before stock runs out, and checks the cash in your drawer at closing time. No account. Everything stays on this device.</p>
+<button class="btn gold" onclick="document.getElementById('today').scrollIntoView({behavior:'smooth'})">Open today's page</button></div>
+<div class="photo"><img src="dukaankit-hero.webp" alt="A small Indian general store with wooden shelves and a ledger on the counter" onerror="this.parentNode.style.display='none'"></div></div>
+
+<nav class="tabs"><a href="#today">Today's page</a><a href="#closing">Day closing</a><a href="#udhaar">Udhaar</a><a href="#stock">Stock</a><a href="#week">The week</a><a href="#tools">Margin &amp; GST</a><a href="#guides">Guides</a></nav>
+
+<div class="stats">
+<div class="stat"><small>Sales today</small><b id="stSales">₹0</b><em id="stSalesNote"></em></div>
+<div class="stat"><small>Expenses today</small><b id="stExp">₹0</b><em id="stExpNote"></em></div>
+<div class="stat"><small>Udhaar outside</small><b id="stUdhaar">₹0</b><em id="stUdhaarNote"></em></div>
+<div class="stat"><small>Stock running low</small><b id="stLow">0</b><em>items to reorder</em></div>
+</div>
+
+<section id="today"><h2>Today's page</h2><p class="sub">Add each sale or expense as it happens — or once at night from memory. Cash, UPI and card are kept separate so closing time is easy.</p>
+<div class="grid2">
+<div class="card"><h3>Write a line</h3>
+<label>Sale or expense?</label><div class="seg" id="typeSeg"><button data-t="sale" class="on">Sale — money in</button><button data-t="expense">Expense — money out</button></div>
+<label>What was it?</label><input id="eLabel" placeholder="e.g. Rice 5 kg, or Milk supplier">
+<div class="row"><div><label>Amount (₹)</label><input id="eAmt" type="number" min="0" step="any" placeholder="250"></div>
+<div><label>How?</label><select id="eMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div>
+<button class="btn gold" id="addEntry">Add to today's page</button>
+<p class="sub" style="margin-top:12px">Tip: one line per customer is fine, but one line for the whole morning's small sales works too.</p></div>
+<div class="book" style="margin:0"><h3 id="ledgerTitle">Ledger</h3><div id="entryList"></div>
+<div class="verdict" id="dayVerdict"></div></div>
+</div></section>
+
+<section id="closing"><h2>Day closing</h2><p class="sub">The drawer check every shopkeeper does at night — done in ten seconds.</p>
+<div class="grid2"><div class="card">
+<label>Cash in drawer when you opened (₹)</label><input id="openCash" type="number" min="0" step="any">
+<label>Cash you counted just now (₹)</label><input id="countedCash" type="number" min="0" step="any" placeholder="Count the notes and coins">
+<button class="btn" id="closeDay">Check &amp; close the day</button>
+<div class="verdict" id="closeVerdict">Expected cash = opening cash + cash sales − cash expenses. UPI and card money never enters the drawer, so they are not counted here.</div></div>
+<div class="photo" style="aspect-ratio:auto;min-height:260px"><img src="dukaankit-flatlay.webp" alt="Ledger notebook, brass pen, calculator and coins on ivory paper" onerror="this.parentNode.style.display='none'"></div>
+</div><div id="closingList" style="margin-top:14px"></div></section>
+
+<section id="udhaar"><h2>Udhaar book</h2><p class="sub">Who took goods on credit, and how much is still outside. Give more, or record a payment, right on the card.</p>
+<div class="cards" id="custList"></div>
+<div class="card" style="margin-top:14px"><h3>New udhaar customer</h3>
+<div class="row"><div><label>Name</label><input id="cName" placeholder="e.g. Ramesh, house no. 12"></div>
+<div><label>Starting balance (₹)</label><input id="cBal" type="number" min="0" step="any" placeholder="0"></div></div>
+<button class="btn gold" id="addCust">Add customer</button></div></section>
+
+<section id="stock"><h2>Stock shelf</h2><p class="sub">Tap − as things sell, + when a delivery comes. Anything at or below its reorder level gets flagged before it empties.</p>
+<div class="verdict" id="stockVerdict" style="margin-bottom:14px"></div>
+<div class="cards" id="stockList"></div>
+<div class="card" style="margin-top:14px"><h3>Add an item</h3>
+<div class="row"><div><label>Item</label><input id="sName" placeholder="e.g. Atta 10 kg"></div>
+<div><label>Quantity now</label><input id="sQty" type="number" min="0" step="any" placeholder="10"></div>
+<div><label>Reorder at</label><input id="sLow" type="number" min="0" step="any" placeholder="3"></div></div>
+<div class="row"><div><label>Cost price (₹)</label><input id="sCost" type="number" min="0" step="any" placeholder="380"></div>
+<div><label>Selling price (₹)</label><input id="sSell" type="number" min="0" step="any" placeholder="430"></div></div>
+<button class="btn gold" id="addStock">Add to shelf</button></div></section>
+
+<section id="week"><h2>The week at a glance</h2><p class="sub">Sales against expenses for the last seven days, today included.</p>
+<div class="card"><canvas id="weekChart" width="1000" height="440"></canvas><div class="verdict" id="weekVerdict"></div></div></section>
+
+<section id="tools"><h2>Margin &amp; GST helpers</h2><p class="sub">Two sums shopkeepers do on the back of a bill — done properly.</p>
+<div class="grid2">
+<div class="card"><h3>Is this margin worth it?</h3>
+<div class="row"><div><label>Cost price (₹)</label><input id="mCost" type="number" value="380"></div>
+<div><label>Selling price (₹)</label><input id="mSell" type="number" value="430"></div>
+<div><label>Sold per day</label><input id="mQty" type="number" value="6"></div></div>
+<div class="verdict" id="marginVerdict"></div></div>
+<div class="card"><h3>GST inside a price</h3>
+<div class="row"><div><label>Price including GST (₹)</label><input id="gAmt" type="number" value="1180"></div>
+<div><label>GST rate</label><select id="gRate"><option>0</option><option>5</option><option selected>18</option><option>28</option></select></div></div>
+<div class="verdict" id="gstVerdict"></div>
+<p class="sub" style="margin-top:10px">For your own understanding only — your CA and the GST portal decide what you actually file.</p></div>
+</div></section>
+
+<section id="guides"><h2>Plain-words guides</h2>
+<details class="guide"><summary>Closing the day without arguments</summary><p>Count the drawer before you look at the expected number — then compare. A small difference (₹10–50) is usually change given wrong or a line you forgot to write. A big difference means a cash expense was paid but never written. Write it the next morning while you still remember.</p></details>
+<details class="guide"><summary>Udhaar that comes back</summary><p>Give credit only up to an amount you can afford to wait for, write every line the same day, and settle on a fixed day — salary day works for most households. A polite reminder with the exact amount gets paid faster than a vague "some money is pending".</p></details>
+<details class="guide"><summary>Never run out of the fast movers</summary><p>Your top ten items by daily sales should never hit zero. Set their reorder level to about two days of sales, so the warning comes while you still have time to call the supplier.</p></details>
+<details class="guide"><summary>Margin is not markup</summary><p>Buying at ₹380 and selling at ₹430 is a ₹50 profit. As a markup on cost that is 13.2%, but as a margin on the selling price it is 11.6%. Suppliers quote markup; your rent is paid from margin. Know which one you are hearing.</p></details>
+<details class="guide"><summary>Cash, UPI, card — keep them apart</summary><p>Mixing payment modes is the number one reason the drawer never tallies. UPI money lands in the bank, card money lands in a day or two, cash stays in the drawer. Three piles, three checks, no confusion.</p></details>
+<details class="guide"><summary>Dead stock is sleeping money</summary><p>Anything that has not moved in two months is cash sitting on a shelf. Discount it, bundle it with a fast mover, or return it if the supplier allows — then use that money for stock that actually sells.</p></details>
+</section>
+
+<div class="card"><h3>Your book, your hands</h3><p class="sub">Copy today's summary for WhatsApp, remove the sample shop, or erase everything.</p>
+<button class="btn gold small" id="copySummary">Copy today's summary</button>
+<button class="btn ghost small" id="removeSamples">Remove samples</button>
+<button class="btn ghost small" id="eraseAll">Erase everything</button></div>
+
+<footer>DukaanKit keeps everything in this browser's localStorage on this device — nothing is uploaded anywhere. Clearing browser data erases the book, so copy your summary somewhere safe now and then. Figures here help you run the shop; they are not tax or accounting advice.</footer>
+</main>
+<div id="coach"><small id="coachStep"></small><h3 id="coachTitle" style="margin:6px 0"></h3><p id="coachText"></p>
+<button class="btn gold small" id="coachNext">Next</button> <button class="btn ghost small" id="coachSkip" style="color:#fff6e6;border-color:#ffffff44">Skip tour</button></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), KEY="dukaankit_v1";
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const dayStr=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const today=()=>dayStr(Date.now()), daysAgo=n=>dayStr(Date.now()-n*864e5);
+let uid=100; const nid=()=>"id"+(++uid)+Date.now().toString(36);
+function seed(){uid=100;return {sample:true,opening:1500,entries:[
+ {id:nid(),date:today(),type:"sale",label:"Morning sales — milk, bread, eggs",amount:1240,mode:"Cash"},
+ {id:nid(),date:today(),type:"sale",label:"UPI sales till noon",amount:860,mode:"UPI"},
+ {id:nid(),date:today(),type:"expense",label:"Milk supplier",amount:640,mode:"Cash"},
+ {id:nid(),date:today(),type:"expense",label:"Vegetable mandi run",amount:420,mode:"Cash"},
+ {id:nid(),date:daysAgo(1),type:"sale",label:"Full day sales",amount:3860,mode:"Cash"},
+ {id:nid(),date:daysAgo(1),type:"sale",label:"UPI sales",amount:1420,mode:"UPI"},
+ {id:nid(),date:daysAgo(1),type:"expense",label:"Rice & atta supplier",amount:2950,mode:"Cash"},
+ {id:nid(),date:daysAgo(2),type:"sale",label:"Full day sales",amount:4120,mode:"Cash"},
+ {id:nid(),date:daysAgo(2),type:"expense",label:"Shop electricity bill",amount:1180,mode:"UPI"},
+ {id:nid(),date:daysAgo(3),type:"sale",label:"Full day sales",amount:3540,mode:"Cash"},
+ {id:nid(),date:daysAgo(3),type:"expense",label:"Milk supplier",amount:610,mode:"Cash"},
+ {id:nid(),date:daysAgo(4),type:"sale",label:"Full day sales",amount:3980,mode:"Cash"},
+ {id:nid(),date:daysAgo(4),type:"expense",label:"Snacks & biscuits restock",amount:1740,mode:"Cash"},
+ {id:nid(),date:daysAgo(5),type:"sale",label:"Full day sales",amount:4410,mode:"Cash"},
+ {id:nid(),date:daysAgo(5),type:"expense",label:"Cooking oil supplier",amount:2280,mode:"Cash"},
+ {id:nid(),date:daysAgo(6),type:"sale",label:"Full day sales",amount:3690,mode:"Cash"},
+ {id:nid(),date:daysAgo(6),type:"expense",label:"Milk supplier",amount:640,mode:"Cash"}],
+ customers:[
+  {id:nid(),name:"Ramesh — house no. 12",balance:850,note:"Settles on salary day (1st)"},
+  {id:nid(),name:"Sunita aunty",balance:320,note:"Weekly vegetables"},
+  {id:nid(),name:"Imran, auto stand",balance:0,note:"Cleared last week"}],
+ stock:[
+  {id:nid(),name:"Atta 10 kg",qty:9,low:4,cost:380,sell:430},
+  {id:nid(),name:"Rice 25 kg",qty:3,low:3,cost:1150,sell:1290},
+  {id:nid(),name:"Milk 500 ml",qty:26,low:12,cost:27,sell:30},
+  {id:nid(),name:"Cooking oil 1 L",qty:5,low:6,cost:128,sell:145},
+  {id:nid(),name:"Sugar 1 kg",qty:18,low:6,cost:42,sell:48},
+  {id:nid(),name:"Tea powder 250 g",qty:2,low:4,cost:118,sell:140}],
+ closings:[],seen:false};}
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let entryType="sale", eraseArm=false;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+const sum=(arr,f)=>arr.reduce((a,x)=>a+f(x),0);
+function todayEntries(){return S.entries.filter(e=>e.date===today())}
+function render(){
+ $("todayLabel").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const te=todayEntries(), sales=sum(te.filter(e=>e.type==="sale"),e=>e.amount), exp=sum(te.filter(e=>e.type==="expense"),e=>e.amount);
+ const cashSales=sum(te.filter(e=>e.type==="sale"&&e.mode==="Cash"),e=>e.amount), upi=sum(te.filter(e=>e.type==="sale"&&e.mode==="UPI"),e=>e.amount);
+ $("stSales").textContent=inr(sales); $("stSalesNote").textContent="cash "+inr(cashSales)+" · UPI "+inr(upi);
+ $("stExp").textContent=inr(exp); $("stExpNote").textContent=te.filter(e=>e.type==="expense").length+" lines today";
+ const ud=sum(S.customers,c=>Math.max(0,c.balance));
+ $("stUdhaar").textContent=inr(ud); $("stUdhaarNote").textContent=S.customers.filter(c=>c.balance>0).length+" customers owe you";
+ const low=S.stock.filter(s=>s.qty<=s.low);
+ $("stLow").textContent=low.length;
+ $("ledgerTitle").textContent="Ledger — "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+ $("entryList").innerHTML=te.length?te.map(e=>'<div class="entry"><span class="pill">'+e.mode+'</span><span>'+esc(e.label)+'</span><span class="amt '+(e.type==="sale"?"sale":"exp")+'">'+(e.type==="sale"?"+":"−")+inr(e.amount)+'</span><button class="del" data-del-entry="'+e.id+'" aria-label="Delete line">×</button></div>').join(""):'<p class="sub">No lines yet today. Add your first sale on the left.</p>';
+ $("dayVerdict").innerHTML="So far today: <b>"+inr(sales)+"</b> in, <b>"+inr(exp)+"</b> out — net <b>"+inr(sales-exp)+"</b>. "+(sales>=exp?"The day is in the green.":"Expenses are ahead of sales so far; the evening rush may fix that.");
+ if(document.activeElement!==$("openCash"))$("openCash").value=S.opening;
+ const cashExp=sum(te.filter(e=>e.type==="expense"&&e.mode==="Cash"),e=>e.amount);
+ const expected=(+S.opening||0)+cashSales-cashExp;
+ $("closeVerdict").dataset.expected=expected;
+ if(!$("countedCash").value)$("closeVerdict").innerHTML="Expected cash in drawer: <b>"+inr(expected)+"</b> (opening "+inr(+S.opening||0)+" + cash sales "+inr(cashSales)+" − cash expenses "+inr(cashExp)+"). Count the drawer, type it above, and check.";
+ $("closingList").innerHTML=S.closings.length?'<div class="card"><h3>Past closings</h3>'+S.closings.slice(-5).reverse().map(c=>'<div class="entry"><span>'+c.date+'</span><span class="pill">expected '+inr(c.expected)+'</span><span class="pill">counted '+inr(c.counted)+'</span><span class="amt '+(c.diff===0?"sale":"exp")+'">'+(c.diff===0?"exact":(c.diff>0?"+":"−")+inr(Math.abs(c.diff)))+'</span></div>').join("")+"</div>":"";
+ $("custList").innerHTML=S.customers.length?S.customers.map(c=>'<div class="cust"><h3>'+esc(c.name)+'</h3><div class="bal">'+inr(c.balance)+'</div><span class="pill '+(c.balance>0?"low":"ok")+'">'+(c.balance>0?"owes you":"all clear")+'</span> <span class="sub">'+esc(c.note||"")+'</span><label>Amount (₹)</label><input type="number" min="0" step="any" id="amt-'+c.id+'" placeholder="100"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small gold" data-give="'+c.id+'">Gave udhaar</button><button class="btn small" data-got="'+c.id+'">Got payment</button><button class="btn small ghost" data-remind="'+c.id+'">Copy reminder</button><button class="btn small ghost" data-del-cust="'+c.id+'">Remove</button></div></div>').join(""):'<p class="sub">No udhaar customers yet.</p>';
+ const stockValue=sum(S.stock,s=>s.qty*s.cost);
+ $("stockVerdict").innerHTML="Shelf value at cost: <b>"+inr(stockValue)+"</b> across "+S.stock.length+" items. "+(low.length?"<b>Reorder soon:</b> "+low.map(s=>esc(s.name)).join(", ")+".":"Nothing is running low right now.");
+ $("stockList").innerHTML=S.stock.length?S.stock.map(s=>{const m=s.sell>0?((s.sell-s.cost)/s.sell*100):0;return '<div class="stockitem"><h3>'+esc(s.name)+'</h3><span class="pill '+(s.qty<=s.low?"low":"ok")+'">'+(s.qty<=s.low?"reorder now":"in stock")+'</span> <span class="pill">margin '+m.toFixed(1)+'%</span><div class="qty"><button data-dec="'+s.id+'" aria-label="One sold">−</button><b>'+s.qty+'</b><button data-inc="'+s.id+'" aria-label="One arrived">+</button></div><p class="sub" style="margin:0">Cost '+inr(s.cost)+' · sells '+inr(s.sell)+' · reorder at '+s.low+'</p><button class="btn small ghost" data-del-stock="'+s.id+'" style="margin-top:10px">Remove item</button></div>'}).join(""):'<p class="sub">Shelf is empty. Add your first item below.</p>';
+ renderWeek(); renderTools(); save();
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderWeek(){
+ const days=[...Array(7)].map((_,i)=>daysAgo(6-i));
+ const sales=days.map(d=>sum(S.entries.filter(e=>e.date===d&&e.type==="sale"),e=>e.amount));
+ const exp=days.map(d=>sum(S.entries.filter(e=>e.date===d&&e.type==="expense"),e=>e.amount));
+ const c=$("weekChart"); let ctx=null; try{ctx=c.getContext("2d")}catch(e){}
+ if(ctx){const W=c.width,H=c.height,max=Math.max(...sales,...exp,1);ctx.clearRect(0,0,W,H);
+  days.forEach((d,i)=>{const x=70+i*((W-110)/7),bw=34;
+   ctx.fillStyle="#a86f2c";const h1=sales[i]/max*(H-90);ctx.fillRect(x,H-50-h1,bw,h1);
+   ctx.fillStyle="#d9b98a";const h2=exp[i]/max*(H-90);ctx.fillRect(x+bw+5,H-50-h2,bw,h2);
+   ctx.fillStyle="#7a6753";ctx.font="600 22px Inter";ctx.textAlign="center";
+   ctx.fillText(new Date(d+"T12:00").toLocaleDateString("en-IN",{weekday:"short"}),x+bw,H-16);});
+  ctx.textAlign="left";ctx.fillStyle="#a86f2c";ctx.fillRect(70,14,22,22);ctx.fillStyle="#2b1d12";ctx.fillText("Sales",102,32);
+  ctx.fillStyle="#d9b98a";ctx.fillRect(210,14,22,22);ctx.fillStyle="#2b1d12";ctx.fillText("Expenses",242,32);}
+ const ts=sum(sales,x=>x),tx=sum(exp,x=>x);
+ $("weekVerdict").innerHTML="Last 7 days: sales <b>"+inr(ts)+"</b>, expenses <b>"+inr(tx)+"</b>, net <b>"+inr(ts-tx)+"</b> — about <b>"+inr(ts/7)+"</b> of sales a day. (Today is still being written, so it will grow.)";
+}
+function renderTools(){
+ const cost=+$("mCost").value||0,sell=+$("mSell").value||0,qty=+$("mQty").value||0;
+ const profit=sell-cost, margin=sell>0?profit/sell*100:0, markup=cost>0?profit/cost*100:0;
+ $("marginVerdict").innerHTML=profit>0?"Profit <b>"+inr(profit)+"</b> a piece — margin <b>"+margin.toFixed(1)+"%</b> of the selling price (markup "+markup.toFixed(1)+"% on cost). At "+qty+" a day that is <b>"+inr(profit*qty)+"</b> a day, about <b>"+inr(profit*qty*30)+"</b> a month from this one item.":"That price loses money or breaks even — selling price must be above cost.";
+ const amt=+$("gAmt").value||0,rate=+$("gRate").value||0,base=amt/(1+rate/100),tax=amt-base;
+ $("gstVerdict").innerHTML="Inside "+inr(amt)+" at "+rate+"% GST: goods value <b>"+inr(base)+"</b> + GST <b>"+inr(tax)+"</b>.";
+}
+$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;entryType=b.dataset.t;[...$("typeSeg").children].forEach(x=>x.classList.toggle("on",x===b))});
+$("addEntry").onclick=()=>{const label=$("eLabel").value.trim(),amt=+$("eAmt").value;
+ if(!label||!(amt>0)){toast("Write what it was and an amount above ₹0");return}
+ S.entries.push({id:nid(),date:today(),type:entryType,label,amount:amt,mode:$("eMode").value});
+ $("eLabel").value="";$("eAmt").value="";render();toast("Line added to today's page")};
+$("openCash").addEventListener("input",()=>{S.opening=+$("openCash").value||0;render()});
+$("closeDay").onclick=()=>{const counted=+$("countedCash").value,expected=+$("closeVerdict").dataset.expected||0;
+ if($("countedCash").value===""){toast("Count the drawer and type the amount first");return}
+ const diff=counted-expected;
+ S.closings.push({date:today(),expected,counted,diff});
+ const v=$("closeVerdict");v.className="verdict "+(diff===0?"good":Math.abs(diff)<=50?"":"bad");
+ v.innerHTML=diff===0?"<b>Exact.</b> Drawer and book agree to the rupee. Shutter down, sleep well.":
+  diff>0?"<b>"+inr(diff)+" extra</b> in the drawer. A cash sale was probably not written — add it tomorrow morning from memory.":
+  "<b>"+inr(-diff)+" short.</b> A cash expense was probably paid but not written, or change went out wrong. Note it and move on.";
+ render();v.className="verdict "+(diff===0?"good":Math.abs(diff)<=50?"":"bad");
+ v.innerHTML=diff===0?"<b>Exact.</b> Drawer and book agree to the rupee. Shutter down, sleep well.":
+  diff>0?"<b>"+inr(diff)+" extra</b> in the drawer. A cash sale was probably not written — add it tomorrow morning from memory.":
+  "<b>"+inr(-diff)+" short.</b> A cash expense was probably paid but not written, or change went out wrong. Note it and move on.";
+ toast("Day closed and saved")};
+$("addCust").onclick=()=>{const name=$("cName").value.trim();if(!name){toast("Write the customer's name");return}
+ S.customers.push({id:nid(),name,balance:+$("cBal").value||0,note:""});$("cName").value="";$("cBal").value="";render();toast("Customer added to the udhaar book")};
+$("addStock").onclick=()=>{const name=$("sName").value.trim();if(!name){toast("Write the item name");return}
+ S.stock.push({id:nid(),name,qty:+$("sQty").value||0,low:+$("sLow").value||0,cost:+$("sCost").value||0,sell:+$("sSell").value||0});
+ ["sName","sQty","sLow","sCost","sSell"].forEach(i=>$(i).value="");render();toast("Item added to the shelf")};
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-give],[data-got],[data-remind],[data-del-cust],[data-inc],[data-dec],[data-del-stock],[data-del-entry]");if(!g)return;
+ const findC=id=>S.customers.find(c=>c.id===id), findS=id=>S.stock.find(s=>s.id===id);
+ if(g.dataset.give||g.dataset.got){const id=g.dataset.give||g.dataset.got,c=findC(id),amt=+$("amt-"+id).value;
+  if(!c||!(amt>0)){toast("Type an amount above ₹0 on the card first");return}
+  c.balance+=g.dataset.give?amt:-amt; if(c.balance<0)c.balance=0; render();
+  toast(g.dataset.give?"Udhaar noted for "+c.name:"Payment noted from "+c.name)}
+ else if(g.dataset.remind){const c=findC(g.dataset.remind);if(!c)return;
+  const msg="Namaste "+c.name.split("—")[0].trim()+", a gentle reminder from the shop: "+inr(c.balance)+" is pending on your khata. Please settle when convenient. Thank you!";
+  if(navigator.clipboard)navigator.clipboard.writeText(msg); toast("Reminder copied — paste it in WhatsApp")}
+ else if(g.dataset.delCust){S.customers=S.customers.filter(c=>c.id!==g.dataset.delCust);render();toast("Customer removed")}
+ else if(g.dataset.inc){const s=findS(g.dataset.inc);if(s)s.qty++;render()}
+ else if(g.dataset.dec){const s=findS(g.dataset.dec);if(s&&s.qty>0)s.qty--;render()}
+ else if(g.dataset.delStock){S.stock=S.stock.filter(s=>s.id!==g.dataset.delStock);render();toast("Item removed")}
+ else if(g.dataset.delEntry){S.entries=S.entries.filter(x=>x.id!==g.dataset.delEntry);render();toast("Line removed")}
+});
+["mCost","mSell","mQty","gAmt","gRate"].forEach(i=>$(i).addEventListener("input",renderTools));
+$("copySummary").onclick=()=>{const te=todayEntries(),sales=sum(te.filter(e=>e.type==="sale"),e=>e.amount),exp=sum(te.filter(e=>e.type==="expense"),e=>e.amount);
+ const low=S.stock.filter(s=>s.qty<=s.low).map(s=>s.name).join(", ")||"none";
+ const msg="DukaanKit — "+today()+"\nSales: "+inr(sales)+"\nExpenses: "+inr(exp)+"\nNet: "+inr(sales-exp)+"\nUdhaar outside: "+inr(sum(S.customers,c=>Math.max(0,c.balance)))+"\nReorder soon: "+low;
+ if(navigator.clipboard)navigator.clipboard.writeText(msg);toast("Today's summary copied")};
+$("removeSamples").onclick=()=>{if(!S.sample){toast("Samples already removed");return}
+ S={sample:false,opening:0,entries:[],customers:[],stock:[],closings:[],seen:true};render();toast("Sample shop removed — start your own book")};
+$("eraseAll").onclick=()=>{if(!eraseArm){eraseArm=true;$("eraseAll").textContent="Tap again to erase everything";setTimeout(()=>{eraseArm=false;$("eraseAll").textContent="Erase everything"},3000);return}
+ S={sample:false,opening:0,entries:[],customers:[],stock:[],closings:[],seen:true};eraseArm=false;$("eraseAll").textContent="Erase everything";render();toast("Book erased")};
+/* intro + coach */
+const intro=$("intro");let introDone=false;
+function endIntro(){if(introDone)return;introDone=true;intro.classList.add("hide");setTimeout(()=>intro.remove(),700);if(!S.seen)startCoach()}
+intro.addEventListener("click",endIntro);
+setTimeout(endIntro,S.seen?900:2800);
+const steps=[["Today's page","Write each sale and expense like a paper khata. Cash, UPI and card stay separate, so closing time tallies."],
+["Udhaar & stock","Credit customers and shelf quantities live on cards — give udhaar, record payments, tap stock up and down as things move."],
+["Close the day","At night, count the drawer. DukaanKit tells you the expected cash and whether you are exact, extra or short."]];
+let step=0;
+function startCoach(){step=0;showStep();$("coach").classList.add("show")}
+function showStep(){$("coachStep").textContent="Step "+(step+1)+" of 3";$("coachTitle").textContent=steps[step][0];$("coachText").textContent=steps[step][1];$("coachNext").textContent=step===2?"Start writing":"Next"}
+function endCoach(){$("coach").classList.remove("show");S.seen=true;save()}
+$("coachNext").onclick=()=>{step++;if(step>2)endCoach();else showStep()};
+$("coachSkip").onclick=endCoach;
+render();
+</script></body></html>

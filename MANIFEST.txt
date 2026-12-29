@@ -1,0 +1,7 @@
+DukaanKit files
+index.html — the whole app
+README.md — guide and hand-checked examples
+qa-test.js — jsdom QA (37 assertions)
+dukaankit-hero.webp / dukaankit-flatlay.webp — AI-generated warm editorial photos
+favicon.svg, 404.html, robots.txt, sitemap.xml, .nojekyll
+Topic notes: UDHAAR, CLOSING, STOCK, MARGIN, GST, GUIDES, SAMPLE-DATA
